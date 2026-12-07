@@ -41,6 +41,7 @@
 #include <px4_ros_com/frame_transforms.h>
 
 #include <assert.h>
+#include <stdexcept>
 
 namespace px4_ros_com
 {
@@ -170,7 +171,7 @@ Eigen::Quaterniond transform_orientation(const Eigen::Quaterniond &q, const Stat
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_orientation: unsupported StaticTF option");
 	}
 
 	return out;
@@ -191,7 +192,7 @@ Eigen::Vector3d transform_static_frame(const Eigen::Vector3d &vec, const StaticT
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_static_frame: unsupported StaticTF option");
 	}
 
 	return out;
@@ -216,7 +217,7 @@ Covariance3d transform_static_frame(const Covariance3d &cov, const StaticTF tran
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_static_frame: unsupported StaticTF option");
 	}
 
 	return cov_out_;
@@ -252,7 +253,7 @@ Covariance6d transform_static_frame(const Covariance6d &cov, const StaticTF tran
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_static_frame: unsupported StaticTF option");
 	}
 
 	return cov_out_;
@@ -292,7 +293,7 @@ Covariance9d transform_static_frame(const Covariance9d &cov, const StaticTF tran
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_static_frame: unsupported StaticTF option");
 	}
 
 	return cov_out_;
@@ -343,7 +344,7 @@ Eigen::Vector3d transform_static_frame(const Eigen::Vector3d &vec, const Eigen::
 		break;
 
 	default:
-		break;
+		throw std::invalid_argument("transform_static_frame: unsupported StaticTF option");
 	}
 
 	return out;
